@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Safe Fluency™ – Checklist de Observação do Aluno</title>
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #FFF7ED;
+        color: #4A2C1D;
+        margin: 0;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+        color: #8B4513;
+    }
+    h2 {
+        color: #C05621;
+        border-bottom: 2px solid #F6AD55;
+        padding-bottom: 5px;
+        margin-top: 30px;
+    }
+    .section {
+        background-color: #FFF3E0;
+        border-radius: 12px;
+        padding: 15px 20px;
+        margin-top: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    label {
+        display: block;
+        margin: 8px 0;
+        cursor: pointer;
+    }
+    input[type="checkbox"] {
+        margin-right: 10px;
+        transform: scale(1.2);
+    }
+    button {
+        display: block;
+        margin: 40px auto 20px;
+        background-color: #ED8936;
+        color: #FFFFFF;
+        border: none;
+        padding: 15px 30px;
+        font-size: 16px;
+        border-radius: 30px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #DD6B20;
+    }
+    #resultado {
+        margin-top: 30px;
+        background-color: #FFE8CC;
+        border-radius: 15px;
+        padding: 20px;
+        font-size: 16px;
+        display: none;
+    }
+    .etapa {
+        font-weight: bold;
+        font-size: 18px;
+        color: #7B341E;
+    }
+</style>
+</head>
+<body>
+
+<h1>Safe Fluency™<br>Checklist de Observação do Aluno</h1>
+
+<div class="section">
+<h2>🧠 Comportamento</h2>
+<label><input type="checkbox" data-etapa="1"> Demonstra medo de errar</label>
+<label><input type="checkbox" data-etapa="1"> Pede confirmação o tempo todo</label>
+<label><input type="checkbox" data-etapa="1"> Evita falar</label>
+<label><input type="checkbox" data-etapa="3"> Fala sem medo, mesmo errando</label>
+</div>
+
+<div class="section">
+<h2>👂 Compreensão</h2>
+<label><input type="checkbox" data-etapa="1"> Entende só quando traduz</label>
+<label><input type="checkbox" data-etapa="2"> Entende frases simples sem tradução</label>
+<label><input type="checkbox" data-etapa="3"> Entende ideias gerais</label>
+<label><input type="checkbox" data-etapa="4"> Consegue acompanhar conversa curta</label>
+</div>
+
+<div class="section">
+<h2>🗣️ Produção Oral</h2>
+<label><input type="checkbox" data-etapa="1"> Responde só “yes/no”</label>
+<label><input type="checkbox" data-etapa="2"> Usa frases prontas</label>
+<label><input type="checkbox" data-etapa="3"> Constrói frases simples</label>
+<label><input type="checkbox" data-etapa="4"> Se comunica com autonomia</label>
+</div>
+
+<div class="section">
+<h2>✍️ Escrita</h2>
+<label><input type="checkbox" data-etapa="1"> Evita escrever</label>
+<label><input type="checkbox" data-etapa="1"> Escreve com muito medo</label>
+<label><input type="checkbox" data-etapa="2"> Escreve frases curtas</label>
+<label><input type="checkbox" data-etapa="3"> Escreve com clareza básica</label>
+</div>
+
+<div class="section">
+<h2>🧩 Uso de Estratégias</h2>
+<label><input type="checkbox" data-etapa="1"> Não sabe estudar sozinho</label>
+<label><input type="checkbox" data-etapa="1"> Depende 100% da aula</label>
+<label><input type="checkbox" data-etapa="3"> Já tenta lembrar palavras</label>
+<label><input type="checkbox" data-etapa="4"> Sabe buscar vocabulário</label>
+<label><input type="checkbox" data-etapa="5"> Usa inglês fora da aula</label>
+</div>
+
+<button onclick="calcularEtapa()">Ver etapa do aluno</button>
+
+<div id="resultado"></div>
+
+<script>
+function calcularEtapa() {
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+    let contagem = {1:0, 2:0, 3:0, 4:0, 5:0};
+
+    checkboxes.forEach(cb => {
+        const etapa = cb.getAttribute("data-etapa");
+        contagem[etapa]++;
+    });
+
+    let etapaFinal = Object.keys(contagem).reduce((a, b) => contagem[a] > contagem[b] ? a : b);
+
+    const textos = {
+        1: "O aluno precisa de mais segurança, acolhimento e validação. O foco deve ser reduzir o medo e aumentar a confiança.",
+        2: "O aluno precisa de mais contexto, exemplos guiados e tempo para compreender antes de produzir.",
+        3: "O aluno precisa de prática guiada, incentivo à produção e correções estratégicas.",
+        4: "O aluno precisa de fluidez, ampliação de repertório e situações reais de comunicação.",
+        5: "O aluno está pronto para expansão, autonomia e refinamento da fluência."
+    };
+
+    const resultadoDiv = document.getElementById("resultado");
+    resultadoDiv.style.display = "block";
+    resultadoDiv.innerHTML = `
+        <p class="etapa">📍 Etapa atual do aluno: Etapa ${etapaFinal}</p>
+        <p>${textos[etapaFinal]}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
